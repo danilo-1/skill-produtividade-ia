@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills de Produtividade com IA</title>
+<meta name="claude:search" content="Página de venda de um guia em PDF sobre skills de produtividade para ChatGPT e Claude, do zero ao avançado. Mostra a promessa, para quem é, o sumário, prévias das páginas, a lista das 31 skills, os bônus, o preço, a garantia e perguntas frequentes. Visual azul-marinho e laranja, com botão de compra para o checkout. Também chamada de landing page ou página de vendas de infoproduto.">
+<meta name="description" content="O guia completo do ChatGPT e do Claude para criar, testar e usar skills, do zero ao avançado. 232 páginas, 31 skills prontas para copiar e 4 bônus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confiante e prático, como um bom manual técnico; fala com quem trabalha e quer resultado.
+   IDEA: a página se comporta como o próprio guia: capa, sumário, arquivo SKILL.md e fichas.
+   PICTURE: a capa real do PDF em pé, com uma página de skill atrás e um cartão de SKILL.md na frente.
+   COLOUR and TYPE: azul-marinho do guia dominante, branco de apoio, laranja da capa como acento; Inter, como no PDF.
+   LAYOUT: faixa marinho no topo, faixas claras alternadas, galeria lateral de prévias, preço em cartão único. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1524);--soft:light-dark(#f3f5f8,#101d30);--ink:light-dark(#0f1c2e,#e9eef5);--mut:light-dark(#4c5a6d,#a6b2c3);
+--line:light-dark(#dfe4eb,#22324a);--card:light-dark(#ffffff,#13223a);--navy:#0f1c2e;--navy2:#16273f;--or:#ff6a33;--or2:light-dark(#d9480f,#ff8a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.soft{background:var(--soft)}
+.lead{font-size:18px;color:var(--mut);max-width:64ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;background:var(--or);color:#1a0d05;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 8px 24px -10px rgba(255,106,51,.7)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px -10px rgba(255,106,51,.85)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffb38f;outline-offset:3px}
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid #22324a}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.brand{font-weight:800;font-size:15px;white-space:nowrap}.brand b{color:var(--or)}
+.top .btn{min-height:44px;font-size:15px;padding:0 18px}
+.nav{display:flex;gap:22px;font-size:14px;color:#c3cddb}.nav a{text-decoration:none}.nav a:hover{color:#fff}
+@media(max-width:900px){.nav{display:none}}
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,#000 30%,transparent)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:800}
+.hero h1 span{display:block;color:#ffb38f;font-size:.5em;font-weight:600;letter-spacing:-.01em;margin-top:16px;line-height:1.25}
+.hero .lead{color:#c3cddb}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
+.cta small{color:#c3cddb;font-size:14px}.cta s{opacity:.7}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#22324a;border:1px solid #22324a;border-radius:14px;overflow:hidden;margin-top:34px}
+.facts div{background:var(--navy2);padding:14px 12px}
+.facts b{display:block;font-size:clamp(22px,2.6vw,28px);font-weight:800;color:#fff;line-height:1.1}
+.facts span{font-size:13px;color:#a6b2c3}
+.stage{position:relative;aspect-ratio:1/1;max-width:540px;margin-inline:auto;width:100%}
+.stage .back,.stage .cover{position:absolute;border-radius:6px;box-shadow:0 30px 60px -20px #000c,0 0 0 1px #ffffff14}
+.stage .back{width:56%;left:38%;top:4%;transform:rotate(6deg);opacity:.95}
+.stage .cover{width:60%;left:6%;top:9%;transform:rotate(-3deg)}
+.md{position:absolute;right:0;bottom:2%;width:min(330px,66%);background:#0a1422;border:1px solid #2a3c57;border-radius:12px;padding:12px 14px 14px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c9d5e6;box-shadow:0 24px 50px -20px #000d}
+.md i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#ff5f57}.md i+i{background:#febc2e}.md i+i+i{background:#28c840}
+.md .f{color:#6f819b;font-size:11.5px;margin-left:6px}
+.md pre{margin:8px 0 0;white-space:pre-wrap;word-break:break-word}.md .k{color:#ff9a70}.md .c{color:#7d8ea6}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{max-width:420px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* problema */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+blockquote{margin:0;font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.3;letter-spacing:-.015em;border-left:4px solid var(--or);padding-left:22px}
+blockquote footer{font-size:14px;font-weight:500;color:var(--mut);margin-top:12px;letter-spacing:0}
+.vs{display:grid;gap:12px}
+.vs div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.vs p{padding:12px 14px;font-size:15px}.vs p:first-child{color:var(--mut);border-right:1px solid var(--line)}
+.vs .h p{font-weight:700;font-size:13px;background:var(--soft);color:var(--ink)}
+/* níveis */
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+.lv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.lv .n{font-size:13px;font-weight:700;color:var(--or2)}
+.lv h3{margin:6px 0 8px}.lv p{font-size:15px;color:var(--mut)}
+.lv .ch{margin-top:12px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px}
+@media(max-width:960px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.levels{grid-template-columns:minmax(0,1fr)}}
+.not{margin-top:22px;font-size:15px;color:var(--mut);max-width:80ch}.not b{color:var(--ink)}
+/* sumário */
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+@media(max-width:760px){.parts{grid-template-columns:minmax(0,1fr)}}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.pt .r{font-size:13px;font-weight:700;color:var(--or2)}
+.pt h3{margin:4px 0 6px}.pt>p{font-size:15px;color:var(--mut)}
+.pt ul{margin:12px 0 0;padding:0;list-style:none;font-size:14.5px}
+.pt li{padding:6px 0;border-top:1px solid var(--line);display:flex;gap:10px}.pt li span{color:var(--mut);flex:none;width:2.2em;font-variant-numeric:tabular-nums}
+/* prévias */
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;margin-top:30px;scrollbar-width:thin}
+.gal figure{flex:none;width:clamp(220px,28vw,300px);margin:0;scroll-snap-align:start}
+.gal button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px}
+.gal img{border-radius:6px;box-shadow:0 14px 30px -16px rgba(15,28,46,.55),0 0 0 1px var(--line);aspect-ratio:500/705;object-fit:cover;background:var(--soft)}
+.gal figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+.galnav{display:flex;gap:10px;justify-content:flex-end}
+.galnav button,.chips button{min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;padding:0 14px}
+.galnav button:hover,.chips button:hover{border-color:var(--or)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,760px);max-height:94vh}
+dialog::backdrop{background:#050b14d9}
+dialog img{max-height:86vh;width:auto;margin:0 auto;border-radius:6px}
+dialog p{color:#fff;text-align:center;margin-top:10px;font-size:15px}
+dialog button{position:fixed;top:14px;right:14px;min-height:44px;min-width:44px;border-radius:50%;border:0;background:#fff;color:#0f1c2e;font-size:22px;cursor:pointer}
+/* skills */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .chips button[aria-pressed=true]{background:var(--or);color:#1a0d05;border-color:var(--or)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button[aria-pressed=true]{background:var(--or);color:#1a0d05;border-color:var(--or)}}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
+.s{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.s .no{grid-row:span 2;width:40px;height:40px;border-radius:9px;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+.s.meta .no{background:var(--or);color:#1a0d05}
+.s b{font-size:15.5px;line-height:1.3}
+.s small{font-size:13px;color:var(--mut)}
+.anat{margin-top:26px;font-size:15px;color:var(--mut);max-width:80ch}
+/* bônus */
+.bon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+@media(max-width:960px){.bon{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.bon{grid-template-columns:minmax(0,1fr)}}
+.bn{border-radius:14px;padding:22px;background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.bn .t{font-size:44px;font-weight:800;color:var(--or);line-height:1}
+.bn h3{margin:10px 0 8px}.bn p{font-size:15px;color:#c3cddb}
+/* econ/seg */
+.es{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:30px}
+@media(max-width:760px){.es{grid-template-columns:minmax(0,1fr)}}
+.es div{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card)}
+.es ul{margin:12px 0 0;padding-left:20px;font-size:15px;color:var(--mut)}.es li{margin:5px 0}
+/* autor */
+.author{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;max-width:900px}
+.avatar{width:160px;height:160px;border-radius:50%;object-fit:cover;background:var(--navy);border:4px solid var(--or);box-shadow:0 18px 36px -18px rgba(15,28,46,.6)}
+.li{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-weight:700;color:var(--or2);text-decoration:none}.li:hover{text-decoration:underline}
+@media(max-width:560px){.author{grid-template-columns:minmax(0,1fr)}}
+.author p+p{margin-top:12px}.author .lead{margin-top:10px}
+/* preço */
+.price{background:var(--navy);color:#fff}
+.offer{max-width:640px;margin:34px auto 0;background:var(--navy2);border:1px solid #2a3c57;border-radius:20px;padding:clamp(24px,4vw,40px);box-shadow:0 30px 60px -30px #000c}
+.offer h3{font-size:22px}
+.offer ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:9px;font-size:15.5px;color:#dbe3ee}
+.offer li{display:flex;gap:10px}.offer li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%231a0d05' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.amt{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.amt .v{font-size:clamp(44px,7vw,60px);font-weight:800;line-height:1;white-space:nowrap}
+.amt s{color:#a6b2c3;font-size:20px;white-space:nowrap}
+.offer .note{font-size:14px;color:#a6b2c3;margin-top:8px}
+.offer .btn{width:100%;margin-top:6px}
+.warn{display:none;margin-top:12px;font-size:14px;color:#ffd2bf;background:#ff6a3322;border:1px dashed #ff8a5c;border-radius:10px;padding:10px 12px}
+.pending .warn{display:block}
+.guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:24px;padding-top:22px;border-top:1px solid #2a3c57;font-size:15px;color:#dbe3ee}
+.seal{width:64px;height:64px;border-radius:50%;border:3px solid var(--or);display:grid;place-items:center;font-weight:800;font-size:13px;text-align:center;line-height:1.1;color:#fff}
+.falta{outline:2px dashed #ffb38f;outline-offset:2px;border-radius:4px;padding:0 4px;color:#ffd2bf;white-space:nowrap}
+/* faq */
+.faq{max-width:820px;margin-top:30px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:700;font-size:17px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:24px;color:var(--or2);font-weight:500;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;color:var(--mut);max-width:72ch}
+footer.site{background:var(--navy);color:#a6b2c3;font-size:13.5px}
+footer.site p+p{margin-top:10px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--navy);color:#fff;border-top:1px solid #22324a}
+.bar b{font-size:18px}.bar small{display:block;color:#a6b2c3;font-size:12.5px}.bar .btn{min-height:46px;font-size:15px;padding:0 18px}
+@media(max-width:700px){.bar.on{display:flex}body{padding-bottom:72px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,summary::after{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="brand">Skills de Produtividade <b>com IA</b></span>
+    <nav class="nav" aria-label="Seções">
+      <a href="#dentro">O que tem dentro</a><a href="#previas">Prévias</a><a href="#skills">As 31 skills</a><a href="#bonus">Bônus</a><a href="#faq">Dúvidas</a>
+    </nav>
+    <a class="btn buy" href="https://pay.hotmart.com/L108902856N" target="_blank" rel="noopener">Comprar por R$ 97</a>
+  </div>
+</header>
+
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Pare de explicar tudo de novo para a IA a cada conversa.
+        <span>Skills de Produtividade com IA: o guia completo do ChatGPT e do Claude, do zero ao avançado.</span></h1>
+      <p class="lead">Aprenda a criar, testar e usar skills: instruções salvas que fazem a IA trabalhar do seu jeito, sempre no mesmo padrão. Você sai com 31 skills prontas para copiar, uma trilha de estudo por nível e um capítulo inteiro sobre como gastar menos e proteger seus dados.</p>
+      <div class="cta">
+        <a class="btn buy" href="https://pay.hotmart.com/L108902856N" target="_blank" rel="noopener">Quero o guia por R$ 97</a>
+        <small>Preço de lançamento. Depois, <s>R$ 147</s>.</small>
+      </div>
+      <div class="facts">
+        <div><b>232</b><span>páginas em PDF</span></div>
+        <div><b>31</b><span>skills prontas</span></div>
+        <div><b>22</b><span>capítulos em 8 partes</span></div>
+        <div><b>4</b><span>bônus de consulta</span></div>
+      </div>
+    </div>
+    <div class="stage" aria-label="Capa do guia e uma página de skill">
+      <img class="back" src="img/pagina-74.webp" alt="Página de abertura da Skill 01, Triagem de e-mail em 5 minutos" width="500" height="705">
+      <img class="cover" src="img/pagina-1.webp" alt="Capa do guia Skills de Produtividade com IA, de Danilo Novaes" width="500" height="705">
+      <div class="md" aria-hidden="true"><i></i><i></i><i></i><span class="f">resposta-de-email/SKILL.md</span>
+<pre>---
+<span class="k">name:</span> resposta-de-email
+<span class="k">description:</span> Escreve respostas de e-mail claras e no tom do usuário. Use quando ele colar um e-mail e pedir resposta.
+---
+<span class="c"># Passo a passo</span>
+1. Entenda o pedido
+2. Siga o roteiro
+3. Entregue no formato</pre></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <blockquote>“A IA não economiza seu tempo quando você pede bem uma vez. Ela economiza quando você nunca mais precisa pedir do zero.”
+        <footer>Da abertura do guia</footer></blockquote>
+      <p class="lead">Toda vez que você abre uma conversa nova e explica de novo quem você é, como gosta das coisas e qual formato quer, você paga um imposto invisível. Uma skill guarda esse procedimento uma vez, e a IA usa sozinha quando a tarefa aparece.</p>
+    </div>
+    <div class="vs">
+      <div class="h"><p>Prompt avulso</p><p>Skill</p></div>
+      <div><p>Você reescreve o pedido toda vez</p><p>Você escreve uma vez e reaproveita sempre</p></div>
+      <div><p>O resultado muda de uma conversa para outra</p><p>O resultado sai no mesmo padrão</p></div>
+      <div><p>Instruções longas ocupam a conversa inteira</p><p>A IA só carrega a skill quando precisa</p></div>
+      <div><p>Fica preso a uma ferramenta</p><p>O mesmo formato SKILL.md vale no ChatGPT e no Claude</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="para-quem">
+  <div class="wrap">
+    <h2>Para quem é: quatro níveis, uma trilha só</h2>
+    <p class="lead">Cada capítulo traz a etiqueta do seu nível, e um teste de nivelamento de cinco minutos diz por onde começar e o que pular.</p>
+    <div class="levels" id="levels"></div>
+    <p class="not"><b>Não é para você se</b> procura uma promessa de renda rápida ou uma lista de prompts soltos. Este é um manual de trabalho: ele pede que você aplique as skills na sua rotina.</p>
+  </div>
+</section>
+
+<section class="band" id="dentro">
+  <div class="wrap">
+    <h2>O que tem dentro</h2>
+    <p class="lead">Oito partes, 22 capítulos e uma biblioteca. Tudo o que descreve menus, planos e preços foi conferido nas páginas oficiais e em fontes públicas em dezembro de 2026.</p>
+    <div class="parts" id="parts"></div>
+  </div>
+</section>
+
+<section class="band soft" id="previas">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Veja as páginas por dentro</h2>
+        <p class="lead">Páginas reais do PDF. Toque em uma para ampliar.</p></div>
+      <div class="galnav"><button type="button" id="prev" aria-label="Prévia anterior">←</button><button type="button" id="next" aria-label="Próxima prévia">→</button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Prévias de páginas do guia"></div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>As 31 skills prontas para copiar</h2>
+    <p class="lead">Cada uma funciona no ChatGPT e no Claude e vem com o mesmo formato: para que serve, instalação nas duas plataformas, o arquivo SKILL.md completo, um prompt de uso, um exemplo de resultado e como personalizar.</p>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por área"></div>
+    <div class="sk" id="sk"></div>
+    <p class="anat">O tempo indicado é o de configuração de cada skill, segundo o próprio guia.</p>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <h2>Gastar menos e trabalhar com segurança</h2>
+    <p class="lead">Dois capítulos essenciais para todos os níveis, porque a pergunta certa não é qual plano é mais barato, e sim qual se paga mais rápido.</p>
+    <div class="es">
+      <div><h3>Economia: planos, limites e uso eficiente</h3>
+        <ul><li>Os planos do ChatGPT e do Claude em dezembro de 2026, e como escolher em três perguntas</li><li>Como funcionam limites e tokens, sem jargão</li><li>15 táticas para gastar menos uso e dinheiro</li><li>A conta do retorno: quanto as suas skills economizam</li><li>Economia no uso pela API, para quem programa</li></ul></div>
+      <div><h3>Segurança e privacidade</h3>
+        <ul><li>O semáforo do que pode e do que não pode ser colado na IA</li><li>LGPD: o básico para quem usa IA no trabalho</li><li>Prompt injection: quando um conteúdo tenta dar ordens à IA</li><li>Como auditar skills de terceiros antes de instalar</li><li>Conectores, permissões, senhas e chaves</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="bonus">
+  <div class="wrap">
+    <h2>Quatro bônus para deixar ao lado do teclado</h2>
+    <div class="bon" id="bon"></div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap author">
+    <img class="avatar" src="img/danilo.webp" alt="Foto de Danilo Novaes" width="160" height="160">
+    <div>
+      <h2>Quem escreveu</h2>
+      <p class="lead"><b style="color:var(--ink)">Danilo Novaes</b> é desenvolvedor full-stack e trabalha com fluxos agênticos com humano no loop: sistemas em que a IA faz o trabalho pesado e a pessoa mantém o controle das decisões que importam.</p>
+      <p class="lead">No dia a dia, ele projeta, testa e coloca em produção instruções, skills e automações. O guia nasceu de uma pergunta que ele ouvia o tempo todo: como fazer a IA trabalhar do meu jeito sem explicar tudo de novo a cada conversa?</p>
+      <a class="li" href="https://www.linkedin.com/in/danilo-novaes-s/" target="_blank" rel="noopener">Ver o perfil do Danilo no LinkedIn →</a>
+    </div>
+  </div>
+</section>
+
+<section class="band price" id="preco">
+  <div class="wrap">
+    <h2 style="text-align:center">Comece hoje a montar o seu acervo de skills</h2>
+    <div class="offer" id="offer">
+      <h3>Skills de Produtividade com IA</h3>
+      <ul>
+        <li>Guia em PDF com 232 páginas, edição de dezembro de 2026</li>
+        <li>31 skills completas para ChatGPT e Claude</li>
+        <li>Trilha do zero ao avançado, com teste de nivelamento</li>
+        <li>Capítulos de economia de gastos e de segurança</li>
+        <li>Bônus: trilha de 30 dias, 25 descrições prontas, fichas de consulta e glossário</li>
+        <li>Licença de uso pessoal, com as skills liberadas para usar no seu trabalho</li>
+      </ul>
+      <div class="amt"><span class="v">R$ 97</span><s>R$ 147</s></div>
+      <p class="note">Preço de lançamento. Depois, o guia passa a custar R$ 147. Pagamento e entrega pela Hotmart.</p>
+      <a class="btn buy" href="https://pay.hotmart.com/L108902856N" target="_blank" rel="noopener">Comprar agora</a>
+      <p class="warn">Prévia: o link do checkout da Hotmart ainda não foi configurado.</p>
+      <div class="guar"><div class="seal" aria-hidden="true">Garantia</div>
+        <p>Você tem <span class="gdias">7 dias</span> de garantia pela Hotmart. Se o guia não servir para você nesse prazo, peça o reembolso pela própria plataforma.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+<footer class="site band">
+  <div class="wrap">
+    <p>Copyright © 2026 Danilo Novaes. Todos os direitos reservados. Material licenciado para uso pessoal do comprador.</p>
+    <p>ChatGPT, GPT e Codex são marcas da OpenAI. Claude é marca da Anthropic. Este guia é independente e não tem afiliação, patrocínio ou aprovação da OpenAI nem da Anthropic. Os recursos de IA mudam rápido: menus, planos e preços citados foram conferidos em dezembro de 2026 e podem mudar.</p>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><div><b>R$ 97</b><small>Preço de lançamento</small></div><a class="btn buy" href="https://pay.hotmart.com/L108902856N" target="_blank" rel="noopener">Comprar</a></div>
+
+<dialog id="zoom"><button type="button" id="close" aria-label="Fechar">×</button><img id="zimg" alt=""><p id="zcap"></p></dialog>
+
+<script src="config.js"></script>
+<script>
+{
+/* ======== CONFIGURAÇÃO: troque só estas duas linhas ======== */
+const CHECKOUT_URL = window.CHECKOUT_URL || 'https://pay.hotmart.com/L108902856N';   // o link do checkout fica em config.js
+const GARANTIA_DIAS = '7';  // prazo da garantia em dias, ex.: '7'
+/* =========================================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const levels = [
+  ['Nível 1','Do zero','Nunca criou instruções personalizadas. Sai entendendo o que é uma skill, contexto e tokens.','Capítulos 1 a 3'],
+  ['Nível 2','Fundamentos','Usa IA todo dia, mas sempre do zero. Domina a anatomia de uma skill e o Método ROTEIRO.','Capítulos 4 a 7'],
+  ['Nível 3','Prático','Quer resultados repetíveis no trabalho. Cria, instala e combina skills nas duas plataformas.','Capítulos 8 a 15 e biblioteca'],
+  ['Nível 4','Avançado','Dev, gestor ou entusiasta de automação. Testes, versões, scripts, API e skills para equipes.','Capítulos 16 a 19']
+];
+document.getElementById('levels').innerHTML = levels.map(l => `<div class="lv"><div class="n">${l[0]}</div><h3>${l[1]}</h3><p>${l[2]}</p><div class="ch">${l[3]}</div></div>`).join('');
+
+const parts = [
+  ['Parte I','Fundamentos','O que é uma skill, por que ela muda sua produtividade e como a IA lê o que você escreve.',[[1,'Por que skills mudam o jogo'],[2,'Como a IA lê o que você escreve'],[3,'Teste de nivelamento e sua trilha']]],
+  ['Parte II','Anatomia de uma skill','O que separa uma skill que funciona de uma que é ignorada, com o Método ROTEIRO.',[[4,'Anatomia de uma boa skill'],[5,'Descrições que disparam na hora certa'],[6,'Referências, modelos e scripts'],[7,'O modelo mestre e sua primeira skill']]],
+  ['Parte III','Passo a passo no ChatGPT','Instruções, memória, projetos, skills, plugins e o que fazer com os GPTs personalizados, que saem do ar.',[[8,'O mapa de personalização do ChatGPT'],[9,'Criando sua primeira skill no ChatGPT'],[10,'Projetos, instruções e memória'],[11,'Migrando GPTs para skills e plugins']]],
+  ['Parte IV','Passo a passo no Claude','Instruções, projetos, memória, skills, estilos, conectores e o caminho para o Claude Code.',[[12,'O mapa de personalização do Claude'],[13,'Criando e instalando skills'],[14,'Projetos, memória e conectores'],[15,'Uma skill, duas plataformas']]],
+  ['Parte V','Biblioteca de 31 skills','Prontas para copiar, com caso de uso, instalação, arquivo completo, prompt de uso, exemplo e personalização.',[['B','Como usar a biblioteca'],['01','Da triagem de e-mail ao criador de skills']]],
+  ['Parte VI','Testar, melhorar e escalar','Como saber se uma skill funciona, como fazê-la evoluir e como montar um sistema para você e sua equipe.',[[16,'Como testar uma skill de verdade'],[17,'Versões, registro e manutenção'],[18,'Combinando skills, projetos e conectores'],[19,'Para devs: Claude Code, API, scripts e equipes']]],
+  ['Parte VII','Economia e segurança','Como gastar menos dinheiro, limite e tempo, e como proteger seus dados e as pessoas com quem trabalha.',[[20,'Economia: planos, limites e uso eficiente'],[21,'Segurança e privacidade']]],
+  ['Parte VIII','Erros comuns e soluções','Os 15 erros que mais derrubam skills, como reconhecê-los e corrigir, com um guia rápido de diagnóstico.',[[22,'Os 15 erros mais comuns (e como corrigir)']]]
+];
+document.getElementById('parts').innerHTML = parts.map(p => `<div class="pt"><div class="r">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p><ul>${p[3].map(c => `<li><span>${c[0]}</span>${c[1]}</li>`).join('')}</ul></div>`).join('');
+
+const pages = [
+  [1,'Capa'],[3,'Sumário'],[74,'Abertura da Skill 01: Triagem de e-mail'],
+  [86,'O arquivo SKILL.md completo da Ata de reunião'],[214,'Bônus 1: trilha de 30 dias']
+];
+const gal = document.getElementById('gal');
+gal.innerHTML = pages.map((p,i) => `<figure><button type="button" data-i="${i}" aria-label="Ampliar: ${esc(p[1])}"><img src="img/pagina-${p[0]}.webp" alt="Página ${p[0]} do guia: ${esc(p[1])}" loading="lazy" width="500" height="705"></button><figcaption>Pág. ${p[0]} · ${esc(p[1])}</figcaption></figure>`).join('');
+const step = d => { const f = gal.querySelector('figure'); gal.scrollBy({left: d * (f ? f.offsetWidth + 18 : 300), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); };
+document.getElementById('prev').onclick = () => step(-1);
+document.getElementById('next').onclick = () => step(1);
+gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+const dlg = document.getElementById('zoom'), zimg = document.getElementById('zimg'), zcap = document.getElementById('zcap');
+gal.addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if (!b) return;
+  const p = pages[+b.dataset.i]; zimg.src = `img/pagina-${p[0]}.webp`; zimg.alt = `Página ${p[0]}: ${p[1]}`; zcap.textContent = `Pág. ${p[0]} · ${p[1]}`;
+  try { dlg.showModal(); } catch (_) { dlg.setAttribute('open',''); }
+});
+document.getElementById('close').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+const skills = [
+  ['01','Triagem de e-mail em 5 minutos','E-mail e comunicação','Iniciante','5 min'],
+  ['02','Resposta de e-mail no seu tom','E-mail e comunicação','Iniciante','10 min'],
+  ['03','Mensagens difíceis sem drama','E-mail e comunicação','Intermediário','10 min'],
+  ['04','Ata de reunião em 60 segundos','Reuniões','Iniciante','5 min'],
+  ['05','Pauta que faz a reunião render','Reuniões','Iniciante','5 min'],
+  ['06','Follow-up que ninguém esquece','Reuniões','Iniciante','5 min'],
+  ['07','Planejador semanal realista','Produtividade pessoal','Iniciante','10 min'],
+  ['08','Priorizador de tarefas','Produtividade pessoal','Iniciante','5 min'],
+  ['09','Revisão semanal em 20 minutos','Produtividade pessoal','Intermediário','10 min'],
+  ['10','Tutor socrático para aprender qualquer coisa','Estudo','Iniciante','5 min'],
+  ['11','Flashcards e revisão espaçada','Estudo','Intermediário','10 min'],
+  ['12','Fichamento de livros e artigos','Estudo','Iniciante','5 min'],
+  ['13','Revisor de código criterioso','Código','Intermediário','10 min'],
+  ['14','Commits e pull requests bem escritos','Código','Iniciante','5 min'],
+  ['15','Gerador de testes automatizados','Código','Intermediário','10 min'],
+  ['16','Documentador técnico','Código','Intermediário','10 min'],
+  ['17','Depurador guiado','Código','Intermediário','10 min'],
+  ['18','Post para LinkedIn com a sua voz','Conteúdo','Iniciante','15 min'],
+  ['19','Roteiro de vídeo curto','Conteúdo','Iniciante','10 min'],
+  ['20','Newsletter que as pessoas abrem','Conteúdo','Intermediário','15 min'],
+  ['21','Um conteúdo, dez formatos','Conteúdo','Intermediário','10 min'],
+  ['22','Organizador de gastos','Finanças pessoais','Intermediário','15 min'],
+  ['23','Planejador de orçamento mensal','Finanças pessoais','Iniciante','10 min'],
+  ['24','Decisão de compra sem arrependimento','Finanças pessoais','Iniciante','5 min'],
+  ['25','Currículo adaptado para cada vaga','Carreira','Iniciante','15 min'],
+  ['26','Preparador de entrevista','Carreira','Iniciante','10 min'],
+  ['27','Plano de desenvolvimento individual (PDI)','Carreira','Intermediário','15 min'],
+  ['28','Analista de planilhas e dados','Negócios','Intermediário','10 min'],
+  ['29','Proposta comercial que fecha','Negócios','Intermediário','20 min'],
+  ['30','Procedimento operacional padrão (POP)','Negócios','Intermediário','15 min'],
+  ['31','Criador de skills: a skill que cria skills','Meta','Avançado','15 min']
+];
+const cats = ['Todas', ...new Set(skills.map(s => s[2]))];
+let cur = 'Todas';
+const chips = document.getElementById('chips'), sk = document.getElementById('sk');
+const draw = () => {
+  chips.innerHTML = cats.map(c => `<button type="button" aria-pressed="${c === cur}" data-c="${esc(c)}">${esc(c)}${c === 'Todas' ? ' (31)' : ''}</button>`).join('');
+  sk.innerHTML = skills.filter(s => cur === 'Todas' || s[2] === cur).map(s => `<div class="s${s[2] === 'Meta' ? ' meta' : ''}"><span class="no">${s[0]}</span><b>${esc(s[1])}</b><small>${esc(s[2])} · ${s[3]} · ${s[4]}</small></div>`).join('');
+};
+chips.addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (!b) return; cur = b.dataset.c; draw(); });
+draw();
+
+const bonus = [
+  ['B1','Trilha de 30 dias','De 15 a 30 minutos por dia, do zero até pelo menos dez skills testadas na sua rotina e um sistema pessoal funcionando.'],
+  ['B2','25 descrições prontas','Gatilhos testados para skills que não estão na biblioteca. Junte com a Skill 31 e ganhe uma skill completa em minutos.'],
+  ['B3','Fichas de consulta rápida','O Método ROTEIRO, o modelo mestre e o que você mais consulta, uma página cada, para imprimir ou deixar aberto.'],
+  ['B4','Glossário','Os termos do guia em linguagem simples, para não travar em nenhuma palavra técnica.']
+];
+document.getElementById('bon').innerHTML = bonus.map(b => `<div class="bn"><div class="t">${b[0]}</div><h3>${b[1]}</h3><p>${b[2]}</p></div>`).join('');
+
+const faqs = [
+  ['Preciso saber programar?','Não. Os níveis 1 a 3 são para quem nunca escreveu uma linha de código. O nível 4 existe para quem programa e quer levar as skills para o Claude Code, a API, scripts e equipes.'],
+  ['Preciso pagar o ChatGPT ou o Claude?','Não necessariamente. Em dezembro de 2026, o Claude oferecia skills em todos os planos, inclusive no gratuito. No ChatGPT, as páginas oficiais ainda divergiam sobre quais planos têm skills. O guia mostra o que cada fonte diz, ensina o caminho que funciona para planos pessoais (a skill dentro de um plugin) e traz um plano B com projetos e instruções.'],
+  ['Funciona no ChatGPT e no Claude?','Sim. As 31 skills usam o formato SKILL.md, que as duas plataformas aceitam, e cada uma traz as instruções de instalação para as duas. O capítulo 15 mostra o que muda de uma para a outra.'],
+  ['Em que formato recebo o guia?','Um PDF de 232 páginas, que você lê no computador, no tablet ou no celular. O acesso é entregue pela Hotmart depois da confirmação do pagamento.'],
+  ['As informações vão ficar desatualizadas?','Menus, planos e preços mudam rápido, e o guia avisa onde isso acontece. Tudo foi conferido em dezembro de 2026. O método continua valendo quando um botão muda de lugar, porque as skills são texto simples que você leva para qualquer ferramenta que aceite instruções.'],
+  ['Posso usar as skills no meu trabalho?','Sim. A licença é de uso pessoal do comprador, e os arquivos e modelos de skills podem ser usados e adaptados nas suas próprias contas, inclusive no trabalho. Só não é permitido revender ou compartilhar o guia.'],
+  ['O guia é oficial da OpenAI ou da Anthropic?','Não. É um material independente, sem afiliação, patrocínio ou aprovação de nenhuma das duas empresas.'],
+  ['E se eu não gostar?','Você tem 7 dias de garantia pela Hotmart. Dentro desse prazo, é só pedir o reembolso pela própria plataforma.'],
+  ['As skills de finanças, carreira e saúde substituem um profissional?','Não. Elas ajudam a organizar e a refletir, mas não substituem a orientação de um contador, planejador financeiro, advogado ou médico.']
+];
+document.getElementById('faqs').innerHTML = faqs.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+
+/* checkout e garantia */
+const url = CHECKOUT_URL.trim();
+document.querySelectorAll('a.buy').forEach(a => {
+  if (url) { a.href = url; a.rel = 'noopener'; a.target = '_blank'; }
+  else a.href = '#preco';
+});
+if (!url) document.getElementById('offer').classList.add('pending');
+const dias = GARANTIA_DIAS.trim();
+if (dias) document.querySelectorAll('.gdias').forEach(e => e.textContent = `${dias} dias`);
+
+/* barra fixa no celular depois do topo */
+const bar = document.getElementById('bar'), hero = document.querySelector('.hero'), price = document.getElementById('preco');
+let heroOut = false, priceIn = false;
+const upd = () => bar.classList.toggle('on', heroOut && !priceIn);
+const io1 = new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; upd(); }); io1.observe(hero);
+const io2 = new IntersectionObserver(([e]) => { priceIn = e.isIntersecting; upd(); }); io2.observe(price);
+}
+</script>
+</body>
+</html>
