@@ -146,6 +146,7 @@ dialog button{position:fixed;top:14px;right:14px;min-height:44px;min-width:44px;
 .amt{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .amt .v{font-size:clamp(44px,7vw,60px);font-weight:800;line-height:1;white-space:nowrap}
 .amt s{color:#a6b2c3;font-size:20px;white-space:nowrap}
+.amt .de{color:#a6b2c3;font-size:20px;white-space:nowrap}
 .offer .note{font-size:14px;color:#a6b2c3;margin-top:8px}
 .offer .btn{width:100%;margin-top:6px}
 .warn{display:none;margin-top:12px;font-size:14px;color:#ffd2bf;background:#ff6a3322;border:1px dashed #ff8a5c;border-radius:10px;padding:10px 12px}
@@ -177,7 +178,7 @@ footer.site p+p{margin-top:10px}
     <nav class="nav" aria-label="Seções">
       <a href="#dentro">O que tem dentro</a><a href="#previas">Prévias</a><a href="#skills">As 31 skills</a><a href="#bonus">Bônus</a><a href="#faq">Dúvidas</a>
     </nav>
-    <a class="btn buy" href="https://pay.hotmart.com/L108902856N" target="_blank" rel="noopener">Comprar por R$ 97</a>
+    <a class="btn buy" href="https://pay.hotmart.com/L108902856N?off=tiq52xle" target="_blank" rel="noopener">Comprar por R$ 97</a>
   </div>
 </header>
 
@@ -188,8 +189,8 @@ footer.site p+p{margin-top:10px}
         <span>Skills de Produtividade com IA: o guia completo do ChatGPT e do Claude, do zero ao avançado.</span></h1>
       <p class="lead">Aprenda a criar, testar e usar skills: instruções salvas que fazem a IA trabalhar do seu jeito, sempre no mesmo padrão. Você sai com 31 skills prontas para copiar, uma trilha de estudo por nível e um capítulo inteiro sobre como gastar menos e proteger seus dados.</p>
       <div class="cta">
-        <a class="btn buy" href="https://pay.hotmart.com/L108902856N" target="_blank" rel="noopener">Quero o guia por R$ 97</a>
-        <small>Preço de lançamento. Depois, <s>R$ 147</s>.</small>
+        <a class="btn buy" href="https://pay.hotmart.com/L108902856N?off=tiq52xle" target="_blank" rel="noopener">Quero o guia por R$ 97</a>
+        <small>De <s>R$ 147</s> por R$ 97 no lançamento.</small>
       </div>
       <div class="facts">
         <div><b>232</b><span>páginas em PDF</span></div>
@@ -314,9 +315,9 @@ footer.site p+p{margin-top:10px}
         <li>Bônus: trilha de 30 dias, 25 descrições prontas, fichas de consulta e glossário</li>
         <li>Licença de uso pessoal, com as skills liberadas para usar no seu trabalho</li>
       </ul>
-      <div class="amt"><span class="v">R$ 97</span><s>R$ 147</s></div>
-      <p class="note">Preço de lançamento. Depois, o guia passa a custar R$ 147. Pagamento e entrega pela Hotmart.</p>
-      <a class="btn buy" href="https://pay.hotmart.com/L108902856N" target="_blank" rel="noopener">Comprar agora</a>
+      <div class="amt"><span class="de">de <s>R$ 147</s> por</span><span class="v">R$ 97</span></div>
+      <p class="note">Preço de lançamento, R$ 50 abaixo do valor normal. Depois do lançamento, o guia custa R$ 147. Pagamento e entrega pela Hotmart.</p>
+      <a class="btn buy" href="https://pay.hotmart.com/L108902856N?off=tiq52xle" target="_blank" rel="noopener">Comprar agora</a>
       <p class="warn">Prévia: o link do checkout da Hotmart ainda não foi configurado.</p>
       <div class="guar"><div class="seal" aria-hidden="true">Garantia</div>
         <p>Você tem <span class="gdias">7 dias</span> de garantia pela Hotmart. Se o guia não servir para você nesse prazo, peça o reembolso pela própria plataforma.</p></div>
@@ -338,7 +339,7 @@ footer.site p+p{margin-top:10px}
   </div>
 </footer>
 
-<div class="bar" id="bar"><div><b>R$ 97</b><small>Preço de lançamento</small></div><a class="btn buy" href="https://pay.hotmart.com/L108902856N" target="_blank" rel="noopener">Comprar</a></div>
+<div class="bar" id="bar"><div><b>R$ 97</b><small>Lançamento, de <s>R$ 147</s></small></div><a class="btn buy" href="https://pay.hotmart.com/L108902856N?off=tiq52xle" target="_blank" rel="noopener">Comprar</a></div>
 
 <dialog id="zoom"><button type="button" id="close" aria-label="Fechar">×</button><img id="zimg" alt=""><p id="zcap"></p></dialog>
 
@@ -346,7 +347,7 @@ footer.site p+p{margin-top:10px}
 <script>
 {
 /* ======== CONFIGURAÇÃO: troque só estas duas linhas ======== */
-const CHECKOUT_URL = window.CHECKOUT_URL || 'https://pay.hotmart.com/L108902856N';   // o link do checkout fica em config.js
+const CHECKOUT_URL = window.CHECKOUT_URL || 'https://pay.hotmart.com/L108902856N?off=tiq52xle';   // o link do checkout fica em config.js
 const GARANTIA_DIAS = '7';  // prazo da garantia em dias, ex.: '7'
 /* =========================================================== */
 
